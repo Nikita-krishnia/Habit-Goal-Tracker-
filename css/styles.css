@@ -1,0 +1,240 @@
+/* -----------------------------------------
+   Base Styles
+------------------------------------------*/
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --accent: #0b84ff;
+  --border: #e5e7eb;
+
+  /* Dark mode variables */
+  --bg-dark: #111827;
+  --card-dark: #1f2937;
+  --text-dark: #f3f4f6;     /* FIXED: bright readable text */
+  --muted-dark: #9ca3af;
+  --border-dark: #374151;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+}
+
+/* -----------------------------------------
+   Header
+------------------------------------------*/
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+/* -----------------------------------------
+   Dark Mode Toggle Button
+------------------------------------------*/
+#themeToggle {
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background: #f1f5f9;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+#themeToggle:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+/* -----------------------------------------
+   Cards
+------------------------------------------*/
+.card {
+  background: var(--card);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.06);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+h2, h3 {
+  margin-top: 0;
+}
+
+/* -----------------------------------------
+   Add Habit Form
+------------------------------------------*/
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 1rem;
+  resize: none;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* -----------------------------------------
+   Sorting + Controls
+------------------------------------------*/
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.controls select {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+}
+
+/* -----------------------------------------
+   Grid Layout
+------------------------------------------*/
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* -----------------------------------------
+   Footer
+------------------------------------------*/
+.footer {
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* -----------------------------------------
+   DARK MODE (FULLY FIXED)
+------------------------------------------*/
+.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Cards */
+.dark .card {
+  background: var(--card-dark);
+  border-color: var(--border-dark);
+  color: var(--text-dark);
+}
+
+/* Headings and titles */
+.dark h1,
+.dark h2,
+.dark h3,
+.dark .title {
+  color: var(--text-dark);
+}
+
+/* Muted / small text */
+.dark .muted,
+.dark .small {
+  color: var(--muted-dark);
+}
+
+/* Dark mode toggle */
+.dark #themeToggle {
+  background: #1f2937;
+  color: var(--text-dark);
+  border-color: #4b5563;
+}
+
+.dark #themeToggle:hover {
+  background: #374151;
+}
+
+/* Inputs */
+.dark input[type="text"],
+.dark textarea,
+.dark select {
+  background: var(--card-dark);
+  border-color: var(--border-dark);
+  color: var(--text-dark);
+}
+
+/* Progress bar updates */
+.dark .progress-bar {
+  background: #374151 !important;
+}
+
+.dark .progress-fill {
+  background: var(--accent);
+}
+
+/* -----------------------------------------
+   Responsive
+------------------------------------------*/
+@media (max-width: 480px) {
+  .wrap {
+    padding: 0.6rem;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
