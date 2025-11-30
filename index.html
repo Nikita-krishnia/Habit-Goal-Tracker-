@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habit Tracker</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <header class="header">
+        <h1>Habit Tracker</h1>
+        <p class="tagline">Build consistency. Track daily habits. Grow every day.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Add Habit Section -->
+        <section class="add-habit">
+            <h2>Add a Habit</h2>
+
+            <div class="form-group">
+                <input type="text" id="habitInput" placeholder="Enter a new habit..." />
+                <button id="addHabitBtn" class="btn">Add</button>
+            </div>
+        </section>
+
+        <!-- Habit List Section -->
+        <section class="habit-list">
+            <h2>Your Habits</h2>
+            <ul id="habitList"></ul>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 Habit Tracker | Built with ❤️ using HTML, CSS & JavaScript</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
