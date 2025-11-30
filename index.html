@@ -1,48 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Habit Tracker</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habit & Goal Tracker</title>
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css" />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 
 <body>
-    <header class="header">
-        <h1>Habit Tracker</h1>
-        <p class="tagline">Build consistency. Track daily habits. Grow every day.</p>
+  <div class="wrap">
+
+    <!-- ⭐ Header Section -->
+    <header>
+      <h1>Habit & Goal Tracker</h1>
+      <div class="muted">Simple • Local</div>
+
+      <!-- 🌙 1. DARK MODE TOGGLE -->
+      <button id="themeToggle" class="small">🌙 Dark Mode</button>
     </header>
 
-    <main class="container">
 
-        <!-- Add Habit Section -->
-        <section class="add-habit">
-            <h2>Add a Habit</h2>
+    <!-- ⭐ 4. DAILY MOTIVATIONAL QUOTE -->
+    <section class="quote-section card">
+      <h3>Daily Motivation</h3>
+      <p id="dailyQuote" class="muted">Quote will appear here...</p>
+    </section>
 
-            <div class="form-group">
-                <input type="text" id="habitInput" placeholder="Enter a new habit..." />
-                <button id="addHabitBtn" class="btn">Add</button>
-            </div>
-        </section>
 
-        <!-- Habit List Section -->
-        <section class="habit-list">
-            <h2>Your Habits</h2>
-            <ul id="habitList"></ul>
-        </section>
+    <section class="card">
 
-    </main>
+      <!-- ⭐ Add Habit Section with Notes -->
+      <h2>Add New Habit</h2>
+      
+      <form id="addForm" autocomplete="off">
+        <input id="habitInput" type="text" placeholder="Habit name..." />
+        
+        <!-- 3. NOTES/DESCRIPTION -->
+        <textarea id="habitNotes" placeholder="Add notes (optional)" rows="2"></textarea>
 
-    <footer class="footer">
-        <p>© 2025 Habit Tracker | Built with ❤️ using HTML, CSS & JavaScript</p>
-    </footer>
+        <button type="submit">Add</button>
+      </form>
 
-    <!-- JavaScript -->
-    <script src="js/app.js"></script>
+      
+      <!-- ⭐ Sorting Options -->
+      <div class="controls">
+        <label for="sortHabits" class="small">Sort by:</label>
+        <select id="sortHabits" class="small">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="streak">Highest Streak</option>
+          <option value="name">Name A-Z</option>
+        </select>
+
+        <button id="clearAll" class="small">Clear all</button>
+      </div>
+
+
+      <!-- ⭐ Habits Grid -->
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+
+
+    <div class="footer">
+      Built with ❤️ — Streaks calculated from consecutive days.  
+      Data saved locally in your browser.
+    </div>
+  </div>
+
+
+  <!-- External JS -->
+  <script src="js/app.js"></script>
+
 </body>
 </html>
